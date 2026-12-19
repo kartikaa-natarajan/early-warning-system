@@ -3,14 +3,20 @@
 A serverless AWS pipeline that receives alerts through an HTTP API, stores them, and notifies subscribers. It is a small working version of the kind of system analysed in my paper, *Analytical Modeling of Delay and Throughput in Cloud-Based Early Warning Systems*. All infrastructure is provisioned with Terraform and validated by a GitHub Actions workflow.
 
 ## Architecture
-
 ```mermaid
 flowchart LR
-    C[Client] -->|POST /alert| A[API Gateway]
-    A --> L[Lambda receiver]
-    L --> D[(DynamoDB)]
-    L --> S[SNS topic]
-    S -->|critical only| E[Email subscriber]
+    C([Client]):::client -->|POST /alert| A[API Gateway]:::apigw
+    A --> L[Lambda receiver]:::lambda
+    L --> D[(DynamoDB)]:::db
+    L --> S[SNS topic]:::sns
+    S -->|critical only| E([Email subscriber]):::client
+
+    classDef client fill:#455A64,stroke:#263238,color:#ffffff
+    classDef apigw fill:#8C4FFF,stroke:#5A2DB3,color:#ffffff
+    classDef lambda fill:#ED7100,stroke:#A84F00,color:#ffffff
+    classDef db fill:#3B48CC,stroke:#262F8F,color:#ffffff
+    classDef sns fill:#E7157B,stroke:#9E0D55,color:#ffffff
+    linkStyle default stroke:#888888,stroke-width:2px
 ```
 
 1. A client sends `POST /alert` with a `message` and a `severity`.
