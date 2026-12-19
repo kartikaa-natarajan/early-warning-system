@@ -70,6 +70,32 @@ Run from a laptop using `loadtest.py` (200 requests per run, region ap-south-1).
 - **Python was not recognised on Windows.** The `python` command was caught by a Microsoft Store shortcut. Using the `py` launcher ran the script.
 - **Failures appeared at 20 concurrent clients.** I checked `aws lambda get-account-settings`, which showed a concurrency limit of 10, then confirmed with the CloudWatch `Throttles` metric that 2 invocations had been throttled.
 
+## Screenshots
+
+**CI pipeline passing**
+
+![GitHub Actions run](docs/actions-green.png)
+
+**Alert email received (critical alerts only)**
+
+![Alert email](docs/alert-email.png)
+
+**Alert stored in DynamoDB**
+
+![DynamoDB record](docs/dynamodb-record.png)
+
+**Load test: re-run at 10 concurrent clients**
+
+![Load test output](docs/loadtest-results.png)
+
+*Re-run at 10 concurrent clients. Figures vary between runs (network conditions, Lambda cold starts), so the table above reflects the original three runs.*
+
+**CloudWatch: invocations (left axis) and throttled invocations (right axis) during the 20-client test**
+
+![Lambda throttles](docs/cloudwatch-throttles.png)
+
+*The 2 throttled invocations match the 2 failed requests in the 20-client run.*
+
 ## Limitations and next steps
 
 - The API is public with no authentication. A production version would add API keys or an authorizer.

@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 URL = "https://75ylr8w7me.execute-api.ap-south-1.amazonaws.com/alert"
 TOTAL = 200    # number of alerts to send
-WORKERS = 20   # how many requests run at the same time
+WORKERS = 10   # how many requests run at the same time
 
 
 def send(i):
