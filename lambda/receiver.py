@@ -27,6 +27,9 @@ def lambda_handler(event, context):
         TopicArn=os.environ["TOPIC_ARN"],
         Subject=f"[{item['severity'].upper()}] Early warning alert",
         Message=item["message"],
+        MessageAttributes={
+            "severity": {"DataType": "String", "StringValue": item["severity"]}
+        },
     )
 
     return {
